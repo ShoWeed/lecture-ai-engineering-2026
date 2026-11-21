@@ -27,9 +27,25 @@
 
 <!-- 基礎・実装・発展のどれか1つに取り組めば完了です。 -->
 
-- 取り組んだレベル：基礎 / 実装 / 発展
-- やったこと（変更したファイル・設定・処理、または設計した取得方法）：
-- 比較した質問と、固定した条件（モデル・対象資料など）：
+- 取り組んだレベル：基礎 
+- やったこと（変更したファイル・設定・処理、または設計した取得方法）：RAG_TOP_K = 10 ---> RAG_TOP_K = 10
+- 比較した質問と、固定した条件（モデル・対象資料など）：uv run python -m app.retrieval "LoRA QLoRA 違い"
 - 結果（変更前後の回答・根拠、`--trace`の出力、時間・トークン数・生成API推定費用など）：
+--- trace((TOP_K=5)) ---
+[tool call]   search_materials({'query': 'LoRA QLoRA 固定 学習'})
+[tool return] search_materials -> {"results": [{"page_id": "lec02-main-p052", "document_id": "lec02-main", "lecture": 2, "document_title": "基盤モデルの仕組み", "s…
+[time] 回答完了まで 3.43 秒（検索・埋め込みを含む）
+[usage] 入力 3,027 tokens / 出力 193 tokens / モデル応答 2 回
+[cost] 生成APIの推定コスト: $0.001391 USD（埋め込み・索引構築分は含まない
+
+--- trace((TOP_K=10)) ---
+[tool call]   search_materials({'query': 'LoRA QLoRA 固定 学習'})
+[tool return] search_materials -> {"results": [{"page_id": "lec02-main-p052", "document_id": "lec02-main", "lecture": 2, "document_title": "基盤モデルの仕組み", "s…
+[time] 回答完了まで 3.08 秒（検索・埋め込みを含む）
+[usage] 入力 5,187 tokens / 出力 217 tokens / モデル応答 2 回
+[cost] 生成APIの推定コスト: $0.002099 USD（埋め込み・索引構築分は含まない）
 - 改善した例と、残る失敗・制約：
 - 気づき・疑問：
+input tokenが増えているが、output tokenはTOP_K=5の方が多くて、コストも時間もTOP_K=5となり想像と違った。
+結果は特に変わらないが、増やせば増やすほど、余計な情報を入れてしまうので、多ければいいというものではないと考えた。
+それにしても、少ないほうが出力が短くなるのはどういうことだろう。もっと検証してみようと思う。
