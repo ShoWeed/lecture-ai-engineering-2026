@@ -5,17 +5,16 @@
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
 - STEP 3 の plan の最後の行：
+↑↑すみません、CLIから消えてしまったので記録できませんでした。
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
-
-```text
-
-```
-
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+↑↑すみません、CLIから消えてしまったので記録できませんでした。
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：E3KSK7MRDVGM7F
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
-
+2026-12-06T11:05:41.711000+00:00 2026/12/06/[$LATEST]baa03ea33a5d440c98097b101ab920d8 Using model: us.amazon.nova-lite-v1:0
+2026-12-06T11:05:46.075000+00:00 2026/12/06/[$LATEST]baa03ea33a5d440c98097b101ab920d8 Bedrock response: {"output": {"message": {"content": [{"text": "はい、日本の四季は非常に美しく、それぞれに特徴があります。春、夏、秋、冬それぞれの季節がもたらす自然の変化や風物詩は、多くの人々を魅了します。\n\n### 春\n- **花見**: 桜や彼岸花が咲き、花見が楽しめます。\n- **新緑**: 緑の葉が茂り、自然が蘇る様子が美しいです。\n- **イベント**: 入学式や卒業式など、新しいスタートや記念のイベントが多い季節。\n\n### 夏\n- **海や山**: 海や山でのレジャーが盛んになります。\n- **祭り**: 各地で行われる花火大会や夏祭りが特徴的です。\n- **暑さ**: 暑さが厳しいため、熱中症対策が重要です。\n\n### 秋\n- **紅葉**: 山や森林が鮮やかな赤や黄色に染まり、とても美しいです。\n- **収穫**: 稲刈りや芋掘りなどの収穫祭りが盛んです。\n- **スポーツ**: スポーツの秋として、多くのスポーツイベントが開催されます。\n\n### 冬\n- **雪景色**: 雪に覆われた風景は、日本の冬ならではの美しさです。\n- **スキーやスノーボード**: スキー場やスノーボード場が人気です。\n- **お正月**: お正月準備や年末年始の行事で賑わいます。\n\nそれぞれの季節が持つ独特の美しさや楽しみは、日本の生活文化に深く根付いています。四季折々の変化を楽しむことは、日本人にとっても大切な行事の一つです。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 6, "outputTokens": 381, "totalTokens": 387, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-06T11:05:46.092000+00:00 2026/12/06/[$LATEST]baa03ea33a5d440c98097b101ab920d8 REPORT RequestId: d0162ec4-25c6-4803-a4ab-5de10fba7e71    Duration: 6760.02 ms       Billed Duration: 7071 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 310.25 ms
 ```text
 
 ```
@@ -26,11 +25,15 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：基礎
+- やったこと：AWS上に認証機能が当サされたLLMのAIチャットアプリを構築し、クラウド上で動作させる
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+動作：model: us.amazon.nova-lite-v1:0、"usage": {"inputTokens": 6, "outputTokens": 381, "totalTokens": 387, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}、実行時間：Duration: 6760.02 ms       Billed Duration: 7071 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 310.25 ms
+公開範囲：URLを知っていれば誰でもログイン画面にアクセスできる。未ログイン状態でアクセスした場合はHTTP 401が返される。事前に登録されたユーザーのみログインが可能。
+構成：「演習で作るアプリ」の表の役割というのがよく分からないが、表ならaws_cloudfront_distribution.websiteと思いました。
+月額試算：((6 × 0.30 + 381 × 2.50) ÷ 1,000,000) × 20,000 = 19.086 USD
 - AI ツールを使った箇所と、自分で確かめた範囲：
-- 気づき・疑問：
+- 気づき・疑問：AWSは全く勉強しておらずとても難しく感じました。ただ、フレームワークがしっかりしているので、自分でVPS借りて組み立ててそこでサービスをやっていたことを思うと、これがこういうサービスなんだなって結び付けれたら理解もできるかと思った。そういうバックグラウンドがないときつそうな感じがした。
 
 ### 実装 の記録
 
